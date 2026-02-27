@@ -1,0 +1,43 @@
+{
+  "name": "ai-assistant-bot",
+  "version": "1.0.0",
+  "description": "Telegram AI Assistant Bot powered by OpenClaw and Supabase",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "dev:polling": "TELEGRAM_MODE=polling tsx watch src/index.ts",
+    "lint": "eslint src/",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": ["telegram", "bot", "ai-assistant", "openclaw", "supabase"],
+  "license": "MIT",
+  "dependencies": {
+    "telegraf": "^4.16.3",
+    "express": "^4.21.2",
+    "@supabase/supabase-js": "^2.49.1",
+    "openai": "^4.82.0",
+    "node-cron": "^3.0.3",
+    "winston": "^3.17.0",
+    "dotenv": "^16.4.7",
+    "axios": "^1.7.9",
+    "date-fns": "^4.1.0",
+    "date-fns-tz": "^3.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "tsx": "^4.19.2",
+    "@types/node": "^22.12.0",
+    "@types/express": "^5.0.0",
+    "@types/node-cron": "^3.0.11",
+    "vitest": "^3.0.5",
+    "eslint": "^9.19.0",
+    "@typescript-eslint/parser": "^8.22.0",
+    "@typescript-eslint/eslint-plugin": "^8.22.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
