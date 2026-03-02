@@ -102,8 +102,12 @@ Respond in JSON format:
             integrationSuggestions: parsed.integrationSuggestions || [],
             response: parsed.response || null,
         };
-    } catch (error) {
-        logger.error('AI analysis failed', { error });
+    } catch (error: any) {
+        logger.error('AI analysis failed', {
+            error: error?.message || error,
+            status: error?.status,
+            code: error?.code,
+        });
         return emptyResult();
     }
 }
@@ -147,8 +151,13 @@ If you can't help with something, explain clearly why.`;
         });
 
         return completion.choices[0]?.message?.content || "I'm sorry, I couldn't process that. Try again?";
-    } catch (error) {
-        logger.error('AI response generation failed', { error });
+    } catch (error: any) {
+        logger.error('AI response generation failed', {
+            error: error?.message || error,
+            status: error?.status,
+            code: error?.code,
+            baseURL: client.baseURL,
+        });
         return "⚠️ I'm having trouble thinking right now. Please try again in a moment.";
     }
 }
